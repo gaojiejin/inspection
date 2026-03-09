@@ -1,0 +1,535 @@
+﻿{
+  "app": {
+    "title": "新能源场站全时空运维管控系统",
+    "subTitle": "NEW ENERGY STATION OMNI-SPATIAL O&M CONTROL SYSTEM",
+    "notice": "全链路态势可视、巡视任务闭环、设备状态追踪"
+  },
+  "auth": {
+    "storageKey": "inspection.portal.session",
+    "downloadCertText": "下载根证书",
+    "demoHint": "演示账号：q / 123456",
+    "users": [
+      {
+        "username": "q",
+        "password": "123456",
+        "name": "青海区域公司管理员",
+        "role": "系统管理员",
+        "station": "青海区域公司"
+      }
+    ]
+  },
+  "topMenus": [
+    {
+      "id": "digital-station",
+      "name": "数字场站",
+      "defaultPage": "station-overview",
+      "sections": [
+        {
+          "id": "station-hub",
+          "name": "场站总览",
+          "children": [
+            { "id": "station-overview", "name": "场站态势" },
+            { "id": "station-devices", "name": "设备分布" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart-inspection",
+      "name": "智能巡视",
+      "defaultPage": "inspection-task",
+      "sections": [
+        {
+          "id": "uav-inspection",
+          "name": "无人机巡视",
+          "children": [
+            { "id": "inspection-plan", "name": "巡视计划" },
+            { "id": "inspection-task", "name": "巡视任务" }
+          ]
+        },
+        {
+          "id": "quadruped-inspection",
+          "name": "四足机器狗巡视",
+          "children": [
+            { "id": "quadruped-plan", "name": "巡视计划" },
+            { "id": "quadruped-task", "name": "巡视任务" }
+          ]
+        },
+        {
+          "id": "rail-inspection",
+          "name": "轨道机器人巡视",
+          "children": [
+            { "id": "rail-plan", "name": "巡视计划" },
+            { "id": "rail-task", "name": "巡视任务" }
+          ]
+        },
+        {
+          "id": "manual-inspection",
+          "name": "人工巡视",
+          "children": [
+            { "id": "manual-plan", "name": "巡视计划" },
+            { "id": "manual-task", "name": "巡视任务" }
+          ]
+        },
+        {
+          "id": "realtime-inspection",
+          "name": "实时巡视",
+          "children": [
+            { "id": "live-watch", "name": "实时监看" },
+            { "id": "replay-center", "name": "记录回放" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart-recognition",
+      "name": "智能识别",
+      "defaultPage": "defect-recognition",
+      "sections": [
+        {
+          "id": "image-recognition",
+          "name": "图像识别",
+          "children": [
+            { "id": "defect-recognition", "name": "缺陷识别" },
+            { "id": "model-strategy", "name": "模型策略" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alarm-management",
+      "name": "告警管理",
+      "defaultPage": "alarm-center",
+      "sections": [
+        {
+          "id": "alarm-center-group",
+          "name": "告警中心",
+          "children": [
+            { "id": "alarm-center", "name": "当前告警" },
+            { "id": "rule-center", "name": "告警规则" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maintenance-management",
+      "name": "运维管理",
+      "defaultPage": "work-orders",
+      "sections": [
+        {
+          "id": "order-center",
+          "name": "工单中心",
+          "children": [
+            { "id": "work-orders", "name": "运维工单" },
+            { "id": "maintenance-plan", "name": "检修计划" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "device-management",
+      "name": "设备管理",
+      "defaultPage": "device-ledger",
+      "sections": [
+        {
+          "id": "device-center",
+          "name": "设备台账",
+          "children": [
+            { "id": "device-ledger", "name": "设备总览" },
+            { "id": "spare-overview", "name": "备件仓库" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resource-management",
+      "name": "资源管理",
+      "defaultPage": "resource-files",
+      "sections": [
+        {
+          "id": "resource-center",
+          "name": "资源中心",
+          "children": [
+            { "id": "resource-files", "name": "资料档案" },
+            { "id": "personnel-schedule", "name": "班组排班" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-management",
+      "name": "系统管理",
+      "defaultPage": "user-center",
+      "sections": [
+        {
+          "id": "system-center",
+          "name": "权限中心",
+          "children": [
+            { "id": "user-center", "name": "用户管理" },
+            { "id": "role-strategy", "name": "角色策略" }
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": {
+    "station-overview": {
+      "pageType": "overview",
+      "badge": "场站态势",
+      "title": "数字场站总览",
+      "subtitle": "聚合新能源场站运行态势与关键指标",
+      "metrics": [
+        { "label": "接入场站", "value": "24", "unit": "座" },
+        { "label": "在线设备", "value": "3286", "unit": "台" },
+        { "label": "今日发电量", "value": "182.6", "unit": "MWh" },
+        { "label": "巡视完成率", "value": "96.8", "unit": "%" }
+      ],
+      "panels": [
+        {
+          "title": "区域运行状态",
+          "subtitle": "重点区域运行平稳",
+          "items": [
+            { "label": "青海区域公司", "value": "运行正常", "hint": "在线场站 8 / 告警 2", "tone": "success" },
+            { "label": "海南区域公司", "value": "轻微波动", "hint": "在线场站 5 / 告警 4", "tone": "warning" },
+            { "label": "海西区域公司", "value": "运行正常", "hint": "在线场站 6 / 告警 1", "tone": "success" }
+          ]
+        },
+        {
+          "title": "今日重点动态",
+          "subtitle": "系统自动生成的运行摘要",
+          "items": [
+            { "label": "08:30 储能站功率恢复", "value": "已闭环", "hint": "乌兰储能站 PCS 柜恢复并网", "tone": "info" },
+            { "label": "10:15 无人机巡视完成", "value": "12 架次", "hint": "覆盖 4 个站点、37 个方阵", "tone": "primary" },
+            { "label": "11:40 缺陷识别模型更新", "value": "版本 V3.4", "hint": "裂纹识别准确率提升 2.1%", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    "station-devices": {
+      "pageType": "table",
+      "badge": "设备分布",
+      "title": "场站设备分布",
+      "subtitle": "按照场站和设备类型查看部署情况",
+      "metrics": [
+        { "label": "逆变器", "value": "622", "unit": "台" },
+        { "label": "汇流箱", "value": "1126", "unit": "台" },
+        { "label": "摄像头", "value": "318", "unit": "路" }
+      ],
+      "filters": [
+        { "type": "select", "label": "区域名称", "field": "region", "placeholder": "请选择区域", "value": "青海区域公司", "options": ["青海区域公司", "海南区域公司", "海西区域公司"] },
+        { "type": "input", "label": "设备类型", "field": "deviceType", "placeholder": "请输入设备类型" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 80 },
+          { "label": "场站名称", "prop": "stationName", "minWidth": 180 },
+          { "label": "区域名称", "prop": "region", "minWidth": 140 },
+          { "label": "设备类型", "prop": "deviceType", "minWidth": 140 },
+          { "label": "设备数量", "prop": "deviceCount", "minWidth": 110 },
+          { "label": "在线率", "prop": "onlineRate", "minWidth": 100 }
+        ],
+        "rows": [
+          { "index": 1, "stationName": "110kV 仁佳光伏电站", "region": "青海区域公司", "deviceType": "逆变器", "deviceCount": "68", "onlineRate": "100%" },
+          { "index": 2, "stationName": "110kV 星晨光伏电站", "region": "青海区域公司", "deviceType": "摄像头", "deviceCount": "26", "onlineRate": "96%" },
+          { "index": 3, "stationName": "110kV 宇明光伏电站", "region": "海南区域公司", "deviceType": "汇流箱", "deviceCount": "142", "onlineRate": "98%" },
+          { "index": 4, "stationName": "乌兰储能站", "region": "海西区域公司", "deviceType": "储能变流器", "deviceCount": "18", "onlineRate": "100%" }
+        ]
+      }
+    },
+    "inspection-plan": {
+      "pageType": "overview",
+      "badge": "巡视计划",
+      "title": "无人机巡视计划",
+      "subtitle": "按场站、路线和执行窗口配置自动巡视计划",
+      "metrics": [
+        { "label": "计划总数", "value": "118", "unit": "个" },
+        { "label": "今日执行", "value": "26", "unit": "个" },
+        { "label": "自动编排", "value": "89", "unit": "%" }
+      ],
+      "panels": [
+        {
+          "title": "本周执行窗口",
+          "subtitle": "系统根据天气与设备状态自动优化",
+          "items": [
+            { "label": "晴天窗口", "value": "17 个", "hint": "优先安排组件热斑、裂纹识别任务", "tone": "primary" },
+            { "label": "大风预警窗口", "value": "3 个", "hint": "已自动切换为人工巡视与固定摄像头复核", "tone": "warning" },
+            { "label": "跨站联合任务", "value": "6 个", "hint": "共享机库与电池资源，压缩调度时间 19%", "tone": "success" }
+          ]
+        }
+      ]
+    },
+    "inspection-task": {
+      "pageType": "table",
+      "badge": "巡视任务",
+      "title": "巡视任务",
+      "subtitle": "无人机巡视任务列表",
+      "metrics": [
+        { "label": "待执行", "value": "12", "unit": "个" },
+        { "label": "执行中", "value": "4", "unit": "个" },
+        { "label": "已完成", "value": "87", "unit": "个" }
+      ],
+      "filters": [
+        { "type": "select", "label": "站点名称", "field": "stationName", "placeholder": "请选择站点名称", "value": "青海区域公司", "options": ["青海区域公司", "海南区域公司", "海西区域公司"] },
+        { "type": "input", "label": "计划名称", "field": "planName", "placeholder": "请输入计划名称" },
+        { "type": "input", "label": "任务编号", "field": "taskCode", "placeholder": "请输入任务编号" },
+        { "type": "daterange", "label": "巡视时间", "field": "inspectionRange", "placeholder": "请选择巡视时间" }
+      ],
+      "actions": [
+        { "label": "新增", "action": "add" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "计划类型", "prop": "planType", "minWidth": 110 },
+          { "label": "计划名称", "prop": "planName", "minWidth": 110 },
+          { "label": "任务编号", "prop": "taskCode", "minWidth": 150 },
+          { "label": "工作负责人", "prop": "owner", "minWidth": 110 },
+          { "label": "巡视时间", "prop": "inspectionTime", "minWidth": 150 },
+          { "label": "巡视类型", "prop": "inspectionType", "minWidth": 120 },
+          { "label": "巡视对象类型", "prop": "objectType", "minWidth": 140 },
+          { "label": "设备名称", "prop": "deviceName", "minWidth": 160 }
+        ],
+        "rows": [
+          { "index": 1, "stationName": "青海区域公司", "stationLabel": "110kV仁佳光伏电站", "planType": "临时计划", "planName": "66-71", "taskCode": "WRJ-RJJC-20251105-01", "owner": "zxhc", "inspectionTime": "2025-11-05 10:30", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "RJ71; RJ66-71", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "远程巡视", "tone": "gold" }, { "label": "数据提交", "tone": "green" }] },
+          { "index": 2, "stationName": "青海区域公司", "stationLabel": "110kV仁佳光伏电站", "planType": "临时计划", "planName": "60", "taskCode": "WRJ-RJJC-20251105-02", "owner": "zxhc", "inspectionTime": "2025-11-05 09:55", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "RJ60", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "回放巡视", "tone": "green" }] },
+          { "index": 3, "stationName": "青海区域公司", "stationLabel": "110kV仁佳光伏电站", "planType": "临时计划", "planName": "60-65", "taskCode": "WRJ-RJJC-20251105-03", "owner": "zxhc", "inspectionTime": "2025-11-05 09:20", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "RJ60; RJ61-65", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "回放巡视", "tone": "green" }] },
+          { "index": 4, "stationName": "青海区域公司", "stationLabel": "110kV星晨光伏电站", "planType": "临时计划", "planName": "G02第四次", "taskCode": "WRJ-XCJC-20251104-09", "owner": "zxhc", "inspectionTime": "2025-11-04 17:48", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "G02", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "终止理由", "tone": "gold" }] },
+          { "index": 5, "stationName": "青海区域公司", "stationLabel": "110kV仁佳光伏电站", "planType": "临时计划", "planName": "57-59", "taskCode": "WRJ-RJJC-20251104-11", "owner": "zxhc", "inspectionTime": "2025-11-04 16:50", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "RJ58; RJ59", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "回放巡视", "tone": "green" }] },
+          { "index": 6, "stationName": "青海区域公司", "stationLabel": "110kV宇明光伏电站", "planType": "临时计划", "planName": "宇明13", "taskCode": "WRJ-YMJC-20251104-17", "owner": "zxhc", "inspectionTime": "2025-11-04 10:52", "inspectionType": "光伏巡检", "objectType": "发电区域", "deviceName": "#G13", "actions": [{ "label": "查看", "tone": "blue" }, { "label": "回放巡视", "tone": "green" }] }
+        ]
+      }
+    },
+    "quadruped-task": {
+      "pageType": "table",
+      "badge": "巡视任务",
+      "title": "四足机器狗巡视任务",
+      "subtitle": "巡视记录与任务执行状态",
+      "filters": [
+        { "type": "select", "label": "站点名称", "field": "stationName", "placeholder": "请选择站点名称", "value": "青海区域公司", "options": ["青海区域公司", "海南区域公司", "海西区域公司"] },
+        { "type": "input", "label": "任务编号", "field": "taskCode", "placeholder": "请输入任务编号" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "任务编号", "prop": "taskCode", "minWidth": 160 },
+          { "label": "巡视路线", "prop": "routeName", "minWidth": 160 },
+          { "label": "负责人", "prop": "owner", "minWidth": 110 },
+          { "label": "开始时间", "prop": "inspectionTime", "minWidth": 150 },
+          { "label": "巡视结果", "prop": "inspectionResult", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "stationName": "青海区域公司", "stationLabel": "仁佳升压站", "taskCode": "QD-RJ-20251105-01", "routeName": "升压站主通道", "owner": "杨哲", "inspectionTime": "2025-11-05 09:10", "inspectionResult": "已完成", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "stationName": "青海区域公司", "stationLabel": "星晨升压站", "taskCode": "QD-XC-20251105-02", "routeName": "设备室夜巡", "owner": "刘凯", "inspectionTime": "2025-11-05 07:45", "inspectionResult": "执行中", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "rail-task": {
+      "pageType": "table",
+      "badge": "巡视任务",
+      "title": "轨道机器人巡视任务",
+      "subtitle": "固定轨道机器人任务执行记录",
+      "filters": [
+        { "type": "select", "label": "站点名称", "field": "stationName", "placeholder": "请选择站点名称", "value": "青海区域公司", "options": ["青海区域公司", "海南区域公司"] }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "任务编号", "prop": "taskCode", "minWidth": 160 },
+          { "label": "路线名称", "prop": "routeName", "minWidth": 150 },
+          { "label": "巡视时间", "prop": "inspectionTime", "minWidth": 150 },
+          { "label": "巡视结果", "prop": "inspectionResult", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "stationName": "青海区域公司", "stationLabel": "仁佳升压站", "taskCode": "GD-RJ-20251105-08", "routeName": "母线轨道 1 号线", "inspectionTime": "2025-11-05 11:30", "inspectionResult": "已完成", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "stationName": "青海区域公司", "stationLabel": "宇明升压站", "taskCode": "GD-YM-20251105-06", "routeName": "开关室轨道 2 号线", "inspectionTime": "2025-11-05 09:05", "inspectionResult": "告警复核", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "manual-task": {
+      "pageType": "table",
+      "badge": "巡视任务",
+      "title": "人工巡视任务",
+      "subtitle": "人工巡视记录与闭环状态",
+      "filters": [
+        { "type": "input", "label": "巡视人员", "field": "owner", "placeholder": "请输入巡视人员" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "任务编号", "prop": "taskCode", "minWidth": 150 },
+          { "label": "巡视人员", "prop": "owner", "minWidth": 120 },
+          { "label": "巡视时间", "prop": "inspectionTime", "minWidth": 150 },
+          { "label": "巡视结论", "prop": "inspectionResult", "minWidth": 140 }
+        ],
+        "rows": [
+          { "index": 1, "stationLabel": "乌兰储能站", "taskCode": "RG-WL-20251105-03", "owner": "韩亮", "inspectionTime": "2025-11-05 08:40", "inspectionResult": "已提交", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "stationLabel": "仁佳光伏电站", "taskCode": "RG-RJ-20251105-04", "owner": "李欣", "inspectionTime": "2025-11-05 07:20", "inspectionResult": "待复核", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "live-watch": {
+      "pageType": "overview",
+      "badge": "实时监看",
+      "title": "实时巡视监看",
+      "subtitle": "接入实时视频、航线与事件流数据",
+      "metrics": [
+        { "label": "在线视频", "value": "18", "unit": "路" },
+        { "label": "飞行器在线", "value": "4", "unit": "架" },
+        { "label": "机器人在线", "value": "6", "unit": "台" }
+      ],
+      "panels": [
+        {
+          "title": "当前监看对象",
+          "subtitle": "来自各巡视方式的实时状态",
+          "items": [
+            { "label": "仁佳光伏电站", "value": "无人机航线 A-03", "hint": "飞行高度 42m，链路稳定", "tone": "primary" },
+            { "label": "宇明升压站", "value": "轨道机器人 2 号", "hint": "正在复核 110kV 间隔温升告警", "tone": "warning" },
+            { "label": "乌兰储能站", "value": "人工巡视回传", "hint": "移动终端上传视频 3 路", "tone": "info" }
+          ]
+        }
+      ]
+    },
+    "defect-recognition": {
+      "pageType": "overview",
+      "badge": "缺陷识别",
+      "title": "智能缺陷识别",
+      "subtitle": "基于多模态图像识别组件热斑、裂纹和遮挡异常",
+      "metrics": [
+        { "label": "今日识别图片", "value": "18462", "unit": "张" },
+        { "label": "缺陷命中", "value": "136", "unit": "项" },
+        { "label": "平均准确率", "value": "97.4", "unit": "%" }
+      ],
+      "panels": [
+        {
+          "title": "识别结果分布",
+          "subtitle": "高频异常类型统计",
+          "items": [
+            { "label": "组件热斑", "value": "58", "hint": "主要集中在海西区域高温时段", "tone": "warning" },
+            { "label": "支架偏移", "value": "23", "hint": "风沙区域需复核基础沉降", "tone": "info" },
+            { "label": "积灰遮挡", "value": "41", "hint": "建议转运维计划进行清洗安排", "tone": "primary" }
+          ]
+        }
+      ]
+    },
+    "alarm-center": {
+      "pageType": "table",
+      "badge": "当前告警",
+      "title": "告警中心",
+      "subtitle": "查看设备、识别和巡视链路产生的告警",
+      "filters": [
+        { "type": "select", "label": "告警级别", "field": "alarmLevel", "placeholder": "请选择告警级别", "options": ["一级", "二级", "三级"] },
+        { "type": "input", "label": "告警标题", "field": "alarmTitle", "placeholder": "请输入告警标题" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "告警级别", "prop": "alarmLevel", "minWidth": 100 },
+          { "label": "告警标题", "prop": "alarmTitle", "minWidth": 180 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "来源", "prop": "alarmSource", "minWidth": 120 },
+          { "label": "发生时间", "prop": "inspectionTime", "minWidth": 150 },
+          { "label": "当前状态", "prop": "alarmStatus", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "alarmLevel": "一级", "alarmTitle": "宇明升压站温升异常", "stationLabel": "宇明光伏电站", "alarmSource": "轨道机器人", "inspectionTime": "2025-11-05 09:08", "alarmStatus": "待处置", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "alarmLevel": "二级", "alarmTitle": "组件热斑识别告警", "stationLabel": "仁佳光伏电站", "alarmSource": "智能识别", "inspectionTime": "2025-11-05 08:32", "alarmStatus": "处理中", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "work-orders": {
+      "pageType": "table",
+      "badge": "运维工单",
+      "title": "运维工单中心",
+      "subtitle": "查看识别、告警、巡视联动产生的工单",
+      "filters": [
+        { "type": "select", "label": "工单状态", "field": "orderStatus", "placeholder": "请选择工单状态", "options": ["待派发", "处理中", "已完成"] }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "工单编号", "prop": "taskCode", "minWidth": 160 },
+          { "label": "工单标题", "prop": "planName", "minWidth": 180 },
+          { "label": "站点名称", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "负责人", "prop": "owner", "minWidth": 120 },
+          { "label": "状态", "prop": "orderStatus", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "taskCode": "GD-20251105-0012", "planName": "组件热斑复核与更换", "stationLabel": "仁佳光伏电站", "owner": "张龙", "orderStatus": "处理中", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "taskCode": "GD-20251105-0015", "planName": "升压站温升异常检修", "stationLabel": "宇明光伏电站", "owner": "周航", "orderStatus": "待派发", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "device-ledger": {
+      "pageType": "table",
+      "badge": "设备总览",
+      "title": "设备台账",
+      "subtitle": "维护站内核心设备的编码、位置与运行状态",
+      "filters": [
+        { "type": "input", "label": "设备名称", "field": "deviceName", "placeholder": "请输入设备名称" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "设备名称", "prop": "deviceName", "minWidth": 170 },
+          { "label": "设备编码", "prop": "taskCode", "minWidth": 160 },
+          { "label": "设备类型", "prop": "inspectionType", "minWidth": 130 },
+          { "label": "所属场站", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "运行状态", "prop": "inspectionResult", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "deviceName": "RJ71 组串逆变器", "taskCode": "INV-RJ71-001", "inspectionType": "逆变器", "stationLabel": "仁佳光伏电站", "inspectionResult": "在线", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "deviceName": "G02 摄像头云台", "taskCode": "CAM-XC-G02", "inspectionType": "摄像头", "stationLabel": "星晨光伏电站", "inspectionResult": "离线恢复中", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "resource-files": {
+      "pageType": "table",
+      "badge": "资料档案",
+      "title": "资源资料档案",
+      "subtitle": "统一存放巡视报告、设备资料和作业指导书",
+      "filters": [
+        { "type": "input", "label": "资料名称", "field": "planName", "placeholder": "请输入资料名称" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "资料名称", "prop": "planName", "minWidth": 220 },
+          { "label": "分类", "prop": "inspectionType", "minWidth": 140 },
+          { "label": "上传人", "prop": "owner", "minWidth": 120 },
+          { "label": "更新时间", "prop": "inspectionTime", "minWidth": 150 }
+        ],
+        "rows": [
+          { "index": 1, "planName": "仁佳电站无人机巡视作业指导书", "inspectionType": "作业指导书", "owner": "王倩", "inspectionTime": "2025-11-03 16:20", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "planName": "宇明升压站缺陷复核报告", "inspectionType": "巡视报告", "owner": "周航", "inspectionTime": "2025-11-02 10:08", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    },
+    "user-center": {
+      "pageType": "table",
+      "badge": "用户管理",
+      "title": "用户管理",
+      "subtitle": "管理平台账号、所属区域和启用状态",
+      "filters": [
+        { "type": "input", "label": "用户名称", "field": "owner", "placeholder": "请输入用户名称" }
+      ],
+      "table": {
+        "columns": [
+          { "label": "序号", "prop": "index", "width": 70 },
+          { "label": "用户名称", "prop": "owner", "minWidth": 140 },
+          { "label": "账号", "prop": "taskCode", "minWidth": 160 },
+          { "label": "所属区域", "prop": "stationLabel", "minWidth": 160 },
+          { "label": "角色", "prop": "inspectionType", "minWidth": 140 },
+          { "label": "状态", "prop": "inspectionResult", "minWidth": 120 }
+        ],
+        "rows": [
+          { "index": 1, "owner": "青海区域公司管理员", "taskCode": "q", "stationLabel": "青海区域公司", "inspectionType": "系统管理员", "inspectionResult": "启用", "actions": [{ "label": "查看", "tone": "blue" }] },
+          { "index": 2, "owner": "周航", "taskCode": "zhouhang", "stationLabel": "海西区域公司", "inspectionType": "运维班长", "inspectionResult": "启用", "actions": [{ "label": "查看", "tone": "blue" }] }
+        ]
+      }
+    }
+  }
+}
