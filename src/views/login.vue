@@ -1,87 +1,91 @@
 ﻿<template>
-  <div class="login-screen" @mousemove="handleMouseMove">
-    <div class="login-bg" :style="backgroundStyle"></div>
-    <div class="login-overlay"></div>
-    <div class="login-radar login-radar--outer"></div>
-    <div class="login-radar login-radar--inner"></div>
-    <div class="login-ground"></div>
+  <div class="login-screen" @mousemove="handleMouseMove" @mouseleave="resetMouseMove">
+  <div class="login-bg" :style="backgroundStyle"></div>
+  <div class="login-overlay"></div>
+  <div class="login-atmosphere login-atmosphere--left"></div>
+  <div class="login-atmosphere login-atmosphere--right"></div>
+  <div class="login-radar login-radar--outer"></div>
+  <div class="login-radar login-radar--inner"></div>
+  <div class="login-ground"></div>
 
     <div ref="shell" class="login-shell">
-      <div class="system-title">
-        <div class="system-title__line system-title__line--left"></div>
-        <div class="system-title__main">
-          <div class="system-logo">
-            <span></span>
-            <span></span>
-          </div>
-          <h1>{{ config.app.title }}</h1>
-        </div>
-        <div class="system-title__line system-title__line--right"></div>
+     <div class="system-title">
+      <div class="system-title__line system-title__line--left"></div>
+      <div class="system-title__main">
+      <div class="system-logo">
+        <span></span>
+        <span></span>
       </div>
+      <div class="system-title__text">
+      <h1>{{ config.app.title }}</h1>
+      </div>
+      </div>
+      <div class="system-title__line system-title__line--right"></div>
+   </div>
 
       <section class="login-panel">
         <div ref="visualPanel" class="login-visual">
           <div class="login-visual__frame"></div>
-          <div class="login-visual__bg" :style="visualStyle"></div>
+          <login-particle-field class="login-visual__scene" />
           <div class="login-visual__haze"></div>
-          <img class="login-visual__drone" :src="droneImage" alt="" />
-
-          <div class="visual-model">
-            <div class="visual-model__pillar"></div>
-            <div class="visual-model__cabinet"></div>
-            <div class="visual-model__tank"></div>
-            <div class="visual-model__stack"></div>
-            <div class="visual-model__block visual-model__block--a"></div>
-            <div class="visual-model__block visual-model__block--b"></div>
-            <div class="visual-model__pipe visual-model__pipe--one"></div>
-            <div class="visual-model__pipe visual-model__pipe--two"></div>
-          </div>
-
           <div class="login-visual__floor"></div>
         </div>
 
         <div ref="formPanel" class="login-form-wrap">
-          <div class="login-form-card">
-            <div class="login-form-head">
-              <h2>用户登录</h2>
-            </div>
+  <div class="login-form-card">
+    <span class="login-form-card__corner login-form-card__corner--lt"></span>
+    <span class="login-form-card__corner login-form-card__corner--rt"></span>
+    <span class="login-form-card__corner login-form-card__corner--lb"></span>
+    <span class="login-form-card__corner login-form-card__corner--rb"></span>
 
-            <el-form class="login-form" :model="form" @submit.native.prevent="handleLogin">
-              <el-form-item>
-                <el-input
-                  v-model.trim="form.username"
-                  prefix-icon="el-icon-user-solid"
-                  placeholder="请输入用户名"
-                  @keyup.enter.native="handleLogin"
-                />
-              </el-form-item>
+    <div class="login-form-head">
+      <div class="login-form-head__badge">CONTROL ACCESS</div>
+      <h2>用户登录</h2>
+      <p>新能源场站智能运维安全接入入口</p>
+    </div>
 
-              <el-form-item>
-                <el-input
-                  v-model.trim="form.password"
-                  prefix-icon="el-icon-lock"
-                  show-password
-                  placeholder="请输入密码"
-                  @keyup.enter.native="handleLogin"
-                />
-              </el-form-item>
+    <el-form class="login-form" :model="form" @submit.native.prevent="handleLogin">
+      <el-form-item>
+        <el-input
+          v-model.trim="form.username"
+          prefix-icon="el-icon-user-solid"
+          placeholder="请输入用户名"
+          @keyup.enter.native="handleLogin"
+        />
+      </el-form-item>
 
-              <el-button
-                class="login-submit"
-                type="primary"
-                :loading="loading"
-                @click="handleLogin"
-              >
-                {{ loading ? '登录中...' : '登 录' }}
-              </el-button>
-            </el-form>
+      <el-form-item>
+        <el-input
+          v-model.trim="form.password"
+          prefix-icon="el-icon-lock"
+          show-password
+          placeholder="请输入密码"
+          @keyup.enter.native="handleLogin"
+        />
+      </el-form-item>
 
-            <button type="button" class="download-link" @click="downloadCert">
-              {{ config.auth.downloadCertText }}
-            </button>
-            <div class="demo-hint">{{ config.auth.demoHint }}</div>
-          </div>
-        </div>
+      <el-button
+        class="login-submit"
+        type="primary"
+        :loading="loading"
+        @click="handleLogin"
+      >
+        {{ loading ? '登录中...' : '登 录' }}
+      </el-button>
+    </el-form>
+
+    <div class="login-form-meta">
+      <span>统一认证</span>
+      <span>安全校验</span>
+      <span>权限接入</span>
+    </div>
+
+    <button type="button" class="download-link" @click="downloadCert">
+      {{ config.auth.downloadCertText }}
+    </button>
+    <div class="demo-hint">{{ config.auth.demoHint }}</div>
+  </div>
+</div>
       </section>
     </div>
   </div>
@@ -89,8 +93,7 @@
 
 <script>
 import loginBackground from '@/assets/login/background.avif';
-import powerTowerImage from '@/assets/login/power-tower.jpg';
-import droneImage from '@/assets/login/drone.jpg';
+import LoginParticleField from '@/components/login/LoginParticleField.vue';
 import {
   authenticateUser,
   getPortalConfig,
@@ -100,16 +103,15 @@ import {
 
 export default {
   name: 'LoginView',
+  components: {
+    LoginParticleField
+  },
   data() {
     return {
       config: getPortalConfig(),
       backgroundStyle: {
         backgroundImage: `linear-gradient(180deg, rgba(1, 15, 36, 0.34), rgba(1, 11, 28, 0.72)), url(${loginBackground})`
       },
-      visualStyle: {
-        backgroundImage: `linear-gradient(180deg, rgba(0, 39, 86, 0.18), rgba(1, 16, 38, 0.78)), url(${powerTowerImage})`
-      },
-      droneImage,
       form: {
         username: 'q',
         password: ''
@@ -123,6 +125,19 @@ export default {
     }
   },
   methods: {
+    resetMouseMove() {
+  if (this.$refs.visualPanel) {
+    this.$refs.visualPanel.style.transform = 'translate3d(0, 0, 0)';
+  }
+
+  if (this.$refs.formPanel) {
+    this.$refs.formPanel.style.transform = 'translate3d(0, 0, 0)';
+  }
+
+  if (this.$refs.shell) {
+    this.$refs.shell.style.transform = 'translate3d(0, 0, 0)';
+  }
+},
     handleMouseMove(event) {
       const x = (event.clientX / window.innerWidth - 0.5) * 12;
       const y = (event.clientY / window.innerHeight - 0.5) * 12;
@@ -186,15 +201,39 @@ export default {
 .login-bg {
   background-position: center;
   background-size: cover;
-  filter: brightness(0.4) saturate(1.08);
+  filter: brightness(0.24) saturate(1.02);
   transform: scale(1.06);
 }
 
 .login-overlay {
   background:
-    radial-gradient(circle at 50% 14%, rgba(40, 136, 216, 0.28), transparent 34%),
-    radial-gradient(circle at 50% 100%, rgba(24, 101, 165, 0.22), transparent 34%),
-    linear-gradient(180deg, rgba(1, 12, 28, 0.12), rgba(1, 11, 26, 0.72));
+    radial-gradient(circle at 50% 14%, rgba(40, 136, 216, 0.26), transparent 30%),
+    radial-gradient(circle at 50% 54%, rgba(18, 106, 184, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(1, 12, 28, 0.06), rgba(1, 11, 26, 0.78));
+}
+
+.login-atmosphere {
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+  filter: blur(56px);
+  opacity: 0.65;
+}
+
+.login-atmosphere--left {
+  left: -6%;
+  top: 18%;
+  width: 28vw;
+  height: 22vw;
+  background: radial-gradient(circle, rgba(56, 178, 255, 0.14), rgba(56, 178, 255, 0));
+}
+
+.login-atmosphere--right {
+  right: -8%;
+  top: 12%;
+  width: 32vw;
+  height: 24vw;
+  background: radial-gradient(circle, rgba(26, 106, 255, 0.12), rgba(26, 106, 255, 0));
 }
 
 .login-radar {
@@ -245,14 +284,30 @@ export default {
 }
 
 .system-title {
-  position: relative;
-  z-index: 3;
+  z-index: 4;
+  width: min(980px, calc(100% - 40px));
+  margin-bottom: -18px;
+}
+
+.system-title__main {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 14px;
-  width: min(860px, calc(100% - 40px));
-  margin-bottom: -16px;
+  min-height: 54px;
+  padding: 0 20px 0 18px;
+  border: 1px solid rgba(65, 172, 240, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(7, 84, 150, 0.96), rgba(4, 47, 103, 0.94));
+  box-shadow:
+    0 16px 34px rgba(0, 18, 40, 0.34),
+    inset 0 0 18px rgba(87, 214, 255, 0.12),
+    0 0 20px rgba(78, 196, 255, 0.12);
+}
+
+.system-title__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .system-title__line {
@@ -355,36 +410,47 @@ export default {
   text-shadow: 0 0 12px rgba(93, 213, 255, 0.24);
 }
 
+.system-title__text p {
+  margin: 0;
+  color: rgba(188, 237, 255, 0.72);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+}
+
 .login-panel {
   position: relative;
   display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  width: min(1120px, 90vw);
-  min-height: 470px;
-  padding: 44px 34px 30px;
-  border: 1px solid rgba(64, 178, 246, 0.42);
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(4, 38, 80, 0.84), rgba(3, 24, 58, 0.9));
-  box-shadow: inset 0 0 34px rgba(49, 165, 243, 0.08), 0 18px 40px rgba(0, 14, 34, 0.4), 0 0 18px rgba(58, 169, 238, 0.18);
+  grid-template-columns: 1.35fr 0.72fr;
+  width: min(1240px, 92vw);
+  min-height: 540px;
+  padding: 46px 38px 34px;
+  border: 1px solid rgba(64, 178, 246, 0.34);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(4, 38, 80, 0.70), rgba(3, 24, 58, 0.90));
+  box-shadow:
+    inset 0 0 42px rgba(49, 165, 243, 0.08),
+    0 24px 54px rgba(0, 14, 34, 0.42),
+    0 0 24px rgba(58, 169, 238, 0.12);
+  backdrop-filter: blur(8px);
 }
 
 .login-panel::before {
   content: '';
   position: absolute;
-  inset: 10px;
+  inset: 12px;
   border: 1px solid rgba(101, 214, 255, 0.08);
-  border-radius: 12px;
+  border-radius: 16px;
   pointer-events: none;
 }
 
 .login-panel::after {
   content: '';
   position: absolute;
-  left: 28px;
-  right: 28px;
-  top: 28px;
+  left: 34px;
+  right: 34px;
+  top: 30px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(103, 220, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(103, 220, 255, 0.42), transparent);
   pointer-events: none;
 }
 
@@ -395,144 +461,82 @@ export default {
   transition: transform 0.18s ease-out;
 }
 
-.login-visual {
+/* .login-visual {
   min-height: 360px;
   margin-right: 18px;
   border-radius: 14px;
   overflow: hidden;
-}
+} */
+
 
 .login-visual__frame,
-.login-visual__bg,
+.login-visual__scene,
 .login-visual__haze,
-.login-visual__floor,
-.visual-model,
-.login-visual__drone {
+.login-visual__floor {
   position: absolute;
 }
 
-.login-visual__frame {
+/* .login-visual__frame {
   inset: 0;
   border: 1px solid rgba(79, 191, 247, 0.16);
   border-radius: 14px;
   box-shadow: inset 0 0 26px rgba(77, 185, 239, 0.08);
+} */
+/* 修改-新增 */
+.login-visual {
+  min-height: 410px;
+  margin-right: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(2, 26, 56, 0.94), rgba(2, 16, 38, 0.98));
+  box-shadow:
+    inset 0 0 44px rgba(46, 165, 240, 0.08),
+    0 0 0 1px rgba(76, 198, 255, 0.04);
 }
 
-.login-visual__bg {
+.login-visual__scene {
   inset: 0;
-  background-position: center;
-  background-size: cover;
-  filter: hue-rotate(165deg) saturate(1.3) brightness(0.52);
-  opacity: 0.34;
-  transform: scale(1.12);
+  z-index: 1;
+}
+
+.login-visual__frame {
+  inset: 0;
+  z-index: 4;
+  border: 1px solid rgba(79, 191, 247, 0.12);
+  border-radius: 16px;
+  box-shadow: inset 0 0 26px rgba(77, 185, 239, 0.08);
 }
 
 .login-visual__haze {
   inset: 0;
+  z-index: 2;
   background:
-    radial-gradient(circle at 58% 55%, rgba(60, 173, 244, 0.22), transparent 30%),
-    linear-gradient(180deg, rgba(4, 44, 96, 0.16), rgba(2, 18, 40, 0.12));
-}
-
-.login-visual__drone {
-  top: 48px;
-  left: 24px;
-  width: 150px;
-  filter: brightness(1.1) saturate(1.08) drop-shadow(0 12px 20px rgba(71, 190, 255, 0.22));
-  mix-blend-mode: screen;
-  opacity: 0.95;
-  animation: drone-float 4.5s ease-in-out infinite;
-}
-
-.visual-model {
-  left: 12%;
-  right: 12%;
-  bottom: 60px;
-  height: 230px;
-}
-
-.visual-model__pillar,
-.visual-model__cabinet,
-.visual-model__tank,
-.visual-model__stack,
-.visual-model__block,
-.visual-model__pipe {
-  position: absolute;
-  border: 1px solid rgba(89, 195, 248, 0.24);
-  background: linear-gradient(180deg, rgba(58, 155, 226, 0.46), rgba(6, 52, 103, 0.74));
-  box-shadow: 0 14px 30px rgba(0, 8, 22, 0.18);
-}
-
-.visual-model__pillar {
-  left: 18%;
-  bottom: 42px;
-  width: 86px;
-  height: 170px;
-  clip-path: polygon(50% 0, 72% 0, 100% 100%, 0 100%, 28% 0);
-  background: linear-gradient(180deg, rgba(81, 192, 248, 0.1), rgba(20, 92, 149, 0.06));
-}
-
-.visual-model__cabinet {
-  left: 34%;
-  bottom: 70px;
-  width: 80px;
-  height: 100px;
-  border-radius: 10px;
-}
-
-.visual-model__tank {
-  left: 51%;
-  bottom: 48px;
-  width: 92px;
-  height: 180px;
-  border-radius: 52px 52px 16px 16px;
-}
-
-.visual-model__stack {
-  right: 16%;
-  bottom: 54px;
-  width: 50px;
-  height: 198px;
-  border-radius: 26px 26px 10px 10px;
-  background: repeating-linear-gradient(180deg, rgba(64, 178, 246, 0.72) 0 18px, rgba(9, 67, 126, 0.84) 18px 36px);
-}
-
-.visual-model__block {
-  bottom: 36px;
-  border-radius: 10px;
-}
-
-.visual-model__block--a {
-  left: 30%;
-  width: 150px;
-  height: 74px;
-}
-
-.visual-model__block--b {
-  right: 28%;
-  width: 72px;
-  height: 58px;
-}
-
-.visual-model__pipe {
-  height: 2px;
-  border: none;
-  background: linear-gradient(90deg, rgba(95, 212, 255, 0.04), rgba(95, 212, 255, 0.68), rgba(95, 212, 255, 0.04));
-}
-
-.visual-model__pipe--one {
-  left: 20%;
-  right: 18%;
-  top: 86px;
-}
-
-.visual-model__pipe--two {
-  left: 26%;
-  right: 12%;
-  top: 136px;
+    radial-gradient(circle at 52% 58%, rgba(60, 173, 244, 0.10), transparent 28%),
+    linear-gradient(180deg, rgba(4, 44, 96, 0.03), rgba(2, 18, 40, 0.08));
+  pointer-events: none;
 }
 
 .login-visual__floor {
+  left: 8%;
+  right: 10%;
+  bottom: 10px;
+  height: 170px;
+  z-index: 3;
+  border: 1px solid rgba(89, 192, 246, 0.10);
+  border-radius: 18px;
+  background-image:
+    linear-gradient(rgba(56, 146, 209, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 146, 209, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transform: perspective(360px) rotateX(70deg);
+  transform-origin: bottom;
+  opacity: 0.42;
+  pointer-events: none;
+}
+/* 修改-新增到此 */
+
+
+/* .login-visual__floor {
   left: 8%;
   right: 10%;
   bottom: 10px;
@@ -546,35 +550,112 @@ export default {
   transform: perspective(360px) rotateX(70deg);
   transform-origin: bottom;
   opacity: 0.7;
-}
+} */
 
 .login-form-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-left: 20px;
+  padding-left: 26px;
 }
 
 .login-form-wrap::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 12%;
-  bottom: 12%;
+  top: 10%;
+  bottom: 10%;
   width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(90, 212, 255, 0.3), transparent);
+  background: linear-gradient(180deg, transparent, rgba(90, 212, 255, 0.24), transparent);
 }
 
 .login-form-card {
+  position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 392px;
+  padding: 28px 26px 22px;
+  border: 1px solid rgba(78, 196, 255, 0.12);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(4, 33, 74, 0.54), rgba(3, 22, 50, 0.86));
+  box-shadow:
+    inset 0 0 24px rgba(72, 198, 255, 0.04),
+    0 10px 24px rgba(0, 11, 28, 0.18);
+  backdrop-filter: blur(8px);
+}
+.login-form-card::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(108, 236, 255, 0.85), rgba(128, 255, 212, 0.78), transparent);
+}
+.login-form-card__corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(98, 222, 255, 0.42);
+  pointer-events: none;
+}
+
+.login-form-card__corner--lt {
+  left: 10px;
+  top: 10px;
+  border-left: 1px solid;
+  border-top: 1px solid;
+}
+
+.login-form-card__corner--rt {
+  right: 10px;
+  top: 10px;
+  border-right: 1px solid;
+  border-top: 1px solid;
+}
+
+.login-form-card__corner--lb {
+  left: 10px;
+  bottom: 10px;
+  border-left: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.login-form-card__corner--rb {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.login-form-head {
+  margin-bottom: 18px;
+}
+
+.login-form-head__badge {
+  width: fit-content;
+  margin: 0 auto 10px;
+  padding: 4px 10px;
+  border: 1px solid rgba(99, 220, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(4, 39, 84, 0.42);
+  color: rgba(176, 234, 255, 0.74);
+  font-size: 10px;
+  letter-spacing: 1.4px;
 }
 
 .login-form-head h2 {
-  margin: 0 0 22px;
+  margin: 0 0 8px;
   color: #eef9ff;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.login-form-head p {
+  margin: 0;
+  color: rgba(173, 231, 255, 0.74);
+  font-size: 12px;
   text-align: center;
   letter-spacing: 1px;
 }
@@ -585,11 +666,23 @@ export default {
 
 .login-form .el-input__inner {
   height: 50px;
-  border: 1px solid rgba(45, 127, 192, 0.34);
-  border-radius: 4px;
-  background: rgba(3, 35, 75, 0.58);
+  border: 1px solid rgba(58, 154, 220, 0.28);
+  border-radius: 11px;
+  background: rgba(3, 35, 75, 0.72);
+  box-shadow:
+    inset 0 0 14px rgba(68, 196, 255, 0.04),
+    0 0 0 1px rgba(62, 157, 230, 0.02);
   color: #f0fbff;
   font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.login-form .el-input__inner:focus {
+  border-color: rgba(108, 236, 255, 0.58);
+  background: rgba(4, 42, 88, 0.78);
+  box-shadow:
+    0 0 0 3px rgba(72, 198, 255, 0.08),
+    inset 0 0 14px rgba(68, 196, 255, 0.06);
 }
 
 .login-form .el-input__inner::placeholder {
@@ -604,24 +697,65 @@ export default {
 }
 
 .login-submit {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: 50px;
-  margin-top: 4px;
+  margin-top: 6px;
   border: none;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #1f8ef2, #165dc1) !important;
-  box-shadow: 0 10px 20px rgba(15, 98, 191, 0.26);
+  border-radius: 11px;
+  background: linear-gradient(90deg, #2f7cff, #31b2e9 55%, #57d6b0) !important;
+  box-shadow:
+    0 12px 24px rgba(15, 98, 191, 0.26),
+    inset 0 0 18px rgba(255, 255, 255, 0.08);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 8px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.login-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  animation: submit-sheen 3.6s linear infinite;
+}
+
+.login-submit:hover,
+.login-submit:focus {
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 28px rgba(20, 120, 220, 0.32),
+    inset 0 0 18px rgba(255, 255, 255, 0.10);
+}
+
+.login-form-meta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.login-form-meta span {
+  padding: 4px 8px;
+  border: 1px solid rgba(92, 210, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(5, 34, 76, 0.34);
+  color: rgba(180, 232, 255, 0.66);
+  font-size: 11px;
 }
 
 .download-link {
   display: block;
-  margin: 22px auto 0;
+  margin: 18px auto 0;
   border: none;
   background: transparent;
-  color: #3ca5ff;
+  color: #47d6d7;
   font-size: 14px;
   cursor: pointer;
 }
@@ -633,13 +767,12 @@ export default {
   text-align: center;
 }
 
-@keyframes drone-float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes submit-sheen {
+  0% {
+    left: -35%;
   }
-  50% {
-    transform: translateY(-9px);
+  100% {
+    left: 135%;
   }
 }
 
@@ -664,7 +797,7 @@ export default {
 
   .login-visual {
     margin-right: 0;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     min-height: 300px;
   }
 
@@ -676,6 +809,7 @@ export default {
     display: none;
   }
 }
+
 
 @media (max-width: 768px) {
   .login-ground,
@@ -697,11 +831,22 @@ export default {
     width: 100%;
     justify-content: center;
     border-radius: 16px;
+    padding: 12px 14px;
+  }
+
+  .system-title__text {
+    align-items: center;
   }
 
   .system-title__main h1 {
     font-size: 15px;
     text-align: center;
+  }
+
+  .system-title__text p {
+    font-size: 10px;
+    text-align: center;
+    letter-spacing: 0.8px;
   }
 
   .login-panel {
@@ -724,63 +869,28 @@ export default {
     min-height: 220px;
   }
 
-  .login-visual__drone {
-    top: 24px;
-    left: 10px;
-    width: 96px;
-  }
-
-  .visual-model {
-    left: 10%;
-    right: 10%;
-    bottom: 40px;
-    height: 150px;
-  }
-
-  .visual-model__pillar {
-    width: 58px;
-    height: 116px;
-  }
-
-  .visual-model__cabinet {
-    left: 31%;
-    width: 54px;
-    height: 64px;
-  }
-
-  .visual-model__tank {
-    left: 49%;
-    width: 64px;
-    height: 124px;
-  }
-
-  .visual-model__stack {
-    width: 34px;
-    height: 136px;
-  }
-
-  .visual-model__block--a {
-    left: 28%;
-    width: 110px;
-    height: 48px;
-  }
-
-  .visual-model__block--b {
-    width: 54px;
-    height: 40px;
-  }
-
+  
   .login-visual__floor {
-    height: 110px;
-  }
+  left: 6%;
+  right: 8%;
+  height: 96px;
+}
 
   .login-form-card {
+    padding: 20px 16px 16px;
     max-width: none;
   }
 
   .login-form-head h2 {
-    margin-bottom: 18px;
     font-size: 18px;
+  }
+  .login-form-head p {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+
+   .login-form-meta {
+    flex-wrap: wrap;
   }
 
   .login-form .el-input__inner,
