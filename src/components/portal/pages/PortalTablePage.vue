@@ -19,36 +19,31 @@
 
     <portal-panel title="筛选条件" subtitle="按录屏中的交互习惯保留查询区与快捷操作">
       <div class="portal-form-grid">
-        <div v-for="filter in filters" :key="filter.key" class="portal-form-item">
-          <label>{{ filter.label }}</label>
-          <el-select
+        <portal-form-field
+          v-for="filter in filters"
+          :key="filter.key"
+          :label="filter.label"
+        >
+          <portal-select-input
             v-if="filter.type === 'select'"
             v-model="filterModel[filter.key]"
+            :options="filter.options || []"
             clearable
-            :placeholder="filter.placeholder"
-          >
-            <el-option
-              v-for="option in filter.options || []"
-              :key="String(option.value || option)"
-              :label="option.label || option"
-              :value="option.value || option"
-            />
-          </el-select>
-          <el-date-picker
+            :placeholder="filter.placeholder || ('请选择' + filter.label)"
+          />
+          <portal-date-range-input
             v-else-if="filter.type === 'daterange'"
             v-model="filterModel[filter.key]"
-            type="daterange"
-            range-separator="-"
             start-placeholder="开始时间"
             end-placeholder="结束时间"
-            value-format="yyyy-MM-dd"
           />
-          <el-input
+          <portal-text-input
             v-else
             v-model.trim="filterModel[filter.key]"
             :placeholder="filter.placeholder"
+            clearable
           />
-        </div>
+        </portal-form-field>
       </div>
 
       <div class="portal-toolbar portal-toolbar--between" style="margin-top: 18px;">
@@ -132,12 +127,11 @@
       </portal-panel>
     </div>
 
-    <el-dialog
-      :title="detailTitle"
+    <portal-dialog
       :visible.sync="detailVisible"
+      :title="detailTitle"
       width="760px"
-      :close-on-click-modal="false"
-      custom-class="portal-dialog"
+      :show-footer="false"
     >
       <div class="portal-grid-2">
         <article v-for="field in detailFields" :key="field.label" class="portal-data-card">
@@ -147,11 +141,16 @@
           </div>
         </article>
       </div>
-    </el-dialog>
+    </portal-dialog>
   </div>
 </template>
 
 <script>
+import PortalDateRangeInput from '../form/PortalDateRangeInput.vue';
+import PortalFormField from '../form/PortalFormField.vue';
+import PortalSelectInput from '../form/PortalSelectInput.vue';
+import PortalTextInput from '../form/PortalTextInput.vue';
+import PortalDialog from '../common/PortalDialog.vue';
 import PortalMetricGrid from '../common/PortalMetricGrid.vue';
 import PortalPageHeader from '../common/PortalPageHeader.vue';
 import PortalPanel from '../common/PortalPanel.vue';
@@ -164,10 +163,15 @@ function clone(value) {
 export default {
   name: 'PortalTablePage',
   components: {
+    PortalDateRangeInput,
+    PortalDialog,
+    PortalFormField,
     PortalMetricGrid,
     PortalPageHeader,
     PortalPanel,
-    PortalStatusTag
+    PortalSelectInput,
+    PortalStatusTag,
+    PortalTextInput
   },
   props: {
     badge: {
@@ -340,6 +344,9 @@ export default {
     },
     handleRowAction(action, row) {
       this.$emit('row-action', { action, row });
+      if (action.silent) {
+        return;
+      }
       if (action.label === '查看') {
         this.currentRow = row;
         this.detailVisible = true;

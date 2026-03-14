@@ -577,7 +577,7 @@ function collectLeafPaths(routes, basePath) {
   return leafPaths;
 }
 const portalLeafPaths = collectLeafPaths(portalRoutes, '/portal');
-const fallbackPortalPath = '/portal/smart-inspection/uav-inspection/inspection-task';
+const fallbackPortalPath = '/portal/smart-inspection/uav-inspection/inspection-plan';
 function resolveDefaultPortalPath() {
   const preference = getNavPreference();
   if (preference && preference.path && portalLeafPaths.includes(preference.path)) {
